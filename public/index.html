@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff-Ops — Laporan Kinerja Staff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <!-- ===== Layar Login ===== -->
+  <section id="loginView" class="view">
+    <div class="login-card">
+      <div class="brandmark">◆</div>
+      <h1 class="logo">Staff<span>Ops</span></h1>
+      <p class="muted">Manajemen &amp; laporan kinerja staff harian</p>
+      <form id="loginForm">
+        <div class="field">
+          <input id="username" placeholder=" " autocomplete="username" required>
+          <label>Username</label>
+        </div>
+        <div class="field">
+          <input id="password" type="password" placeholder=" " autocomplete="current-password" required>
+          <label>Password</label>
+        </div>
+        <button type="submit">Masuk</button>
+        <p id="loginError" class="error"></p>
+      </form>
+      <p class="hint">Admin: <b>admin/admin123</b> · Staff pakai akun masing-masing</p>
+    </div>
+  </section>
+
+  <!-- ===== Layar Staff ===== -->
+  <section id="staffView" class="view hidden">
+    <header class="topbar">
+      <div class="brand-line"><span class="brandmark sm">◆</span> <b id="bizName">Staff-Ops</b></div>
+      <div class="topbar-right">
+        <span class="who"><b id="staffName"></b><span class="badge" id="staffShift"></span></span>
+        <button class="ghost sm" onclick="logout()">Keluar</button>
+      </div>
+    </header>
+
+    <main class="wrap staff-grid">
+      <div class="panel">
+        <h2>Kirim Laporan Jam Ini</h2>
+        <p class="muted">Waktu tercatat otomatis dari server — tidak bisa diisi mundur.</p>
+        <form id="reportForm">
+          <label class="lbl">Tugas</label>
+          <select id="taskSelect" required></select>
+          <label class="lbl">Isi laporan / bukti</label>
+          <textarea id="reportContent" rows="4" placeholder="Tulis hasil kerja jam ini (catatan, link, dll)..." required></textarea>
+          <button type="submit">Kirim Laporan</button>
+          <p id="reportMsg" class="msg"></p>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="progress-head">
+          <div>
+            <h2>Progres Shift Hari Ini</h2>
+            <p class="muted" id="progressLabel">—</p>
+          </div>
+          <div class="ring" id="progressRing"><span id="progressPct">0%</span></div>
+        </div>
+        <div id="staffSlots" class="slot-grid"></div>
+        <div class="legend">
+          <span><i class="dot done"></i>Terisi</span>
+          <span><i class="dot duplicate"></i>Duplikat</span>
+          <span><i class="dot missed"></i>Terlewat</span>
+          <span><i class="dot upcoming"></i>Belum tiba</span>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===== Layar Admin ===== -->
+  <section id="adminView" class="view hidden">
+    <header class="topbar">
+      <div class="brand-line"><span class="brandmark sm">◆</span> <b id="bizName2">Staff-Ops</b></div>
+      <div class="topbar-right">
+        <span class="who"><b id="adminName"></b><span class="badge admin">ADMIN</span></span>
+        <button class="ghost sm" onclick="logout()">Keluar</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dash">Dashboard</button>
+      <button class="tab" data-tab="staff">Staff</button>
+      <button class="tab" data-tab="tasks">Tugas</button>
+    </nav>
+
+    <main class="wrap">
+      <!-- Dashboard -->
+      <div id="tab-dash" class="tabpage">
+        <div class="toolbar">
+          <input type="date" id="dashDate">
+          <button onclick="loadDashboard()">Muat</button>
+          <button class="ghost" onclick="exportCsv()">⬇ Export CSV</button>
+          <span class="muted grow" id="dashUpdated"></span>
+        </div>
+        <div id="kpis" class="kpi-row"></div>
+        <div id="dashboard" class="dash-tables"></div>
+      </div>
+
+      <!-- Staff -->
+      <div id="tab-staff" class="tabpage hidden">
+        <div class="panel">
+          <h2>Tambah Staff</h2>
+          <form id="staffForm" class="inline-form">
+            <input id="sName" placeholder="Nama" required>
+            <input id="sUser" placeholder="Username" required>
+            <input id="sPass" placeholder="Password" required>
+            <select id="sShift"><option value="pagi">Shift Pagi</option><option value="malam">Shift Malam</option></select>
+            <button type="submit">Tambah</button>
+          </form>
+          <p id="staffMsg" class="msg"></p>
+        </div>
+        <div class="panel"><h2>Daftar Staff</h2><div id="staffList"></div></div>
+      </div>
+
+      <!-- Tugas -->
+      <div id="tab-tasks" class="tabpage hidden">
+        <div class="panel">
+          <h2>Tambah Tugas</h2>
+          <form id="taskForm" class="inline-form">
+            <input id="tTitle" placeholder="Judul tugas (mis. Balas chat pelanggan)" required>
+            <button type="submit">Tambah</button>
+          </form>
+        </div>
+        <div class="panel"><h2>Daftar Tugas</h2><div id="taskList"></div></div>
+      </div>
+    </main>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
